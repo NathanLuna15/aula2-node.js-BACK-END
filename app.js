@@ -22,33 +22,16 @@ entradaDeDados.question("digite o nome do aluno: ", function(nome){
                 entradaDeDados.question("digite a nota 4: ", function(valor4){
                     let nota4 = valor4 
                     
-                    if(nomeAluno == "" || nota1 == "" || nota2 == "" || nota3 == "" || nota4 == ""){
-                        console.log("ERRO")
-                    }
-                    else if(nota1<0 || nota2<0 || nota3<0 || nota4<0 || nota1>100 || nota2>100 || nota3>100 || nota4>100){
-                        console.log("ERRO")
-                    }
-                    //validação de numeros ou letras 
-                    else if(isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(nota4)){
-                       console.log("Erro: somente numeros permitidos")
-                    } 
-                    else{
-                        let media = (Number(nota1) + Number(nota2) + Number(nota3) + Number(nota4))/4
-                        console.log(`o aluno ${nomeAluno} teve a media ${media.toFixed(2)}`)
+                    
+                    
+                        let calculos = require("./modulo/calculo.js")
 
-                        if(media >= 70.0){
-                            statusAluno = "APROVADO" 
-                        }
-                        else if(media >= 50.0 && media < 70){
-                            statusAluno = "RECUPERAÇÃO" 
-                        }
-                        else if (media < 50.0){
-                            statusAluno = "REPROVADO" 
-                        }
+                        let media = calculos.CalculoMedia(nota1, nota2, nota3, nota4)
 
-                        console.log(`aluno ${nomeAluno}\n teve a media ${media.toFixed(2)}\n status aluno ${statusAluno}`)
+                        console.log(media)
+                     
 
-                    }
+                    
 
                   
                 })
